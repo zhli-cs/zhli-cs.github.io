@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhihao Li</title>
+    
+    <!-- 字体: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 图标: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* ☀️ 亮色模式配色 */
+            
+            /* 1. 装饰/交互亮蓝 */
+            --link-blue: #3b82f6; 
+            
+            /* 2. 核心深蓝 */
+            --nav-badge-blue: #1565c0; 
+
+            --dark-text: #1f2937;
+            --medium-text: #4b5563;
+            --light-text: #9ca3af;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --nav-text: #1f2937;
+            
+            --badge-bg: #1565c0; 
+
+            --tag-conf: #b91c1c;
+            --tag-jour: #6d28d9;
+            --tag-preprint: #6b7280;
+        }
+
+        /* 🌙 暗色模式配色 */
+        [data-theme="dark"] {
+            --link-blue: #60a5fa; 
+            --nav-badge-blue: #1d4ed8; 
+            --badge-bg: #1d4ed8;
+
+            --dark-text: #f3f4f6;
+            --medium-text: #d1d5db;
+            --light-text: #9ca3af;
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --nav-text: #f3f4f6;
+
+            --tag-conf: #f87171;
+            --tag-jour: #a78bfa;
+            --tag-preprint: #9ca3af;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.5; /* 紧凑行高 */
+            font-size: 0.92rem; /* 减小基准字号 */
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 960px;
+            /* ✨ 修改：减小顶部间距 (30px -> 10px)，底部保持 40px */
+            margin: 10px auto 40px auto; 
+            padding: 40px 50px; 
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* 通用链接样式 */
+        a {
+            color: var(--nav-badge-blue); 
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        [data-theme="dark"] a:hover { color: #93c5fd; }
+
+        /* --- Header Layout --- */
+        header {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px; /* 减小间距 */
+            margin-bottom: 30px; /* 大幅减小底部空白 */
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+            padding-top: 0;
+        }
+
+        .profile-text {
+            flex: 1;
+        }
+
+        h1 {
+            font-size: 2.4rem; /* 3.2 -> 2.4 */
+            margin: 0 0 8px 0;
+            font-weight: 800;
+            color: var(--dark-text);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .university {
+            font-size: 1.1rem; /* 1.3 -> 1.1 */
+            font-weight: 400;
+            color: var(--dark-text);
+            margin-bottom: 5px; /* 减小间距 */
+        }
+        
+        .university a {
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .university a:hover {
+            color: var(--link-blue);
+        }
+
+        .contact-info p {
+            margin: 4px 0; /* 减小行间距 */
+            font-size: 0.95rem;
+            color: var(--medium-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info a {
+            color: var(--medium-text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact-info a:hover {
+            color: var(--link-blue);
+            text-decoration: underline;
+        }
+        
+        .contact-info i {
+            color: var(--light-text);
+            width: 18px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            margin-top: 15px; /* 减小间距 */
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            font-weight: 400;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--nav-badge-blue);
+        }
+        .social-links a:hover {
+            opacity: 0.8;
+            text-decoration: none;
+        }
+
+        .profile-img img {
+            width: 180px; /* 220 -> 180 */
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+
+        /* --- Section Titles --- */
+        h2 {
+            font-size: 1.25rem; /* 1.5 -> 1.25 */
+            font-weight: 700;
+            margin-top: 30px; /* 50 -> 30 */
+            margin-bottom: 15px;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2::before {
+            content: '';
+            display: block;
+            width: 5px;
+            height: 20px;
+            background-color: var(--link-blue);
+            border-radius: 2px;
+        }
+
+
+        /* --- Text & News --- */
+        p { margin-bottom: 0.8rem; color: var(--medium-text); text-align: justify; }
+
+        .news-list { list-style: none; padding: 0; }
+        .news-list li { display: flex; margin-bottom: 8px; align-items: baseline; } /* 15 -> 8 */
+        
+        /* ✨ News Date 最终优化版：黑色字体 */
+        .news-date {
+            flex-shrink: 0; 
+            width: 90px; 
+            font-weight: 600;
+            
+            /* ✨ 修改处：改为深色 (黑色) */
+            color: var(--dark-text); 
+            
+            font-size: 0.85rem; 
+            
+            /* 使用 Inter 字体，配合等宽数字属性，既美观又对齐 */
+            font-family: 'Inter', sans-serif;
+            font-variant-numeric: tabular-nums;
+            
+            margin-right: 0px;
+            background: none;
+            border: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .pub-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0; /* 30 -> 20 */
+            border-bottom: 1px solid var(--border-color);
+            align-items: flex-start;
+        }
+        .pub-item:last-child { border-bottom: none; }
+
+        .pub-figure {
+            position: relative; 
+            flex-shrink: 0;
+            width: 130px; /* 160 -> 130 */
+            margin-top: 0;
+        }
+        /* Badge */
+        .pub-badge {
+            position: absolute;
+            top: 2px; 
+            left: 0;
+            width: 100%;
+            transform: none;
+            text-align: center;
+            
+            background-color: var(--badge-bg);
+            
+            color: white;
+            font-size: 0.65rem; /* 字号微调 */
+            font-weight: 700;
+            padding: 3px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        .pub-img-wrapper {
+            margin-top: 28px; /* 配合Badge高度调整 */
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pub-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .pub-figure:hover .pub-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .pub-content { flex: 1; }
+
+        .pub-title {
+            font-size: 1.05rem; /* 1.15 -> 1.05 */
+            font-weight: 700;
+            color: var(--dark-text);
+            display: block;
+            margin-bottom: 4px;
+            line-height: 1.3;
+            margin-top: 0;
+        }
+        
+        .pub-authors { font-size: 0.9rem; color: var(--medium-text); margin-bottom: 6px; }
+        
+        .me {
+            color: var(--dark-text);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .pub-venue {
+            font-size: 0.85rem;
+            color: var(--medium-text);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .tag-conf { color: var(--tag-conf); font-weight: 600; font-style: normal; } 
+        .tag-jour { color: var(--tag-jour); font-weight: 600; font-style: normal; }
+        .tag-preprint { color: var(--tag-preprint); font-weight: 600; font-style: normal; }
+
+        .pub-links a {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            padding: 2px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--medium-text);
+            background-color: var(--card-bg);
+            transition: all 0.2s;
+        }
+        .pub-links a:hover {
+            background-color: var(--link-blue);
+            color: white;
+            border-color: var(--link-blue);
+            text-decoration: none;
+        }
+
+        /* --- Internship Card Style (紧凑版) --- */
+        .intern-item {
+        display: flex;
+        gap: 15px;
+        padding: 15px; 
+        background-color: var(--card-bg);
+    
+        /* 👇 修改：恢复静态边框，否则卡片没有轮廓 */
+        border: none; 
+    
+        border-radius: 10px;
+}
+        .intern-logo {
+            flex-shrink: 0;
+            width: 50px; /* 64 -> 50 */
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+        .intern-logo img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            padding: 2px;
+        }
+
+        .intern-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .intern-row-primary {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        
+        .intern-row-secondary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .intern-company {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-text);
+        }
+
+        .intern-date {
+            font-family: 'Inter', sans-serif;
+            font-variant-numeric: tabular-nums;
+            color: var(--medium-text);
+            font-size: 0.85rem;
+        }
+
+        .intern-role {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--nav-badge-blue); 
+        }
+
+        .intern-location {
+            font-size: 0.85rem;
+            color: var(--medium-text);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .intern-location i { color: var(--light-text); }
+
+        .intern-desc {
+            font-size: 0.9rem;
+            color: var(--medium-text);
+            line-height: 1.5;
+            background-color: var(--bg-color);
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid var(--nav-badge-blue);
+        }
+        .intern-role-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            vertical-align: -7.5px;
+            margin-left: 2px;
+            object-fit: contain;
+        }
+
+        /* --- Awards --- */
+        .award-list { list-style: none; padding: 0; margin: 0; }
+        .award-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: var(--dark-text);
+        }
+        .award-year {
+            flex-shrink: 0;
+            color: var(--medium-text);
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- Invited Talks --- */
+        .talk-item { margin-bottom: 12px; }
+        .talk-title { font-size: 0.95rem; font-weight: 600; color: var(--dark-text); }
+        .talk-event { font-size: 0.88rem; font-style: italic; color: var(--medium-text); }
+        .talk-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 20px;
+            font-size: 0.88rem;
+            color: var(--medium-text);
+        }
+        .talk-date {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- Service List --- */
+        .service-list { list-style: none; padding: 0; margin: 0; }
+        .service-list li { margin-bottom: 6px; padding-left: 15px; position: relative; color: var(--medium-text); font-size: 0.92rem; }
+        .service-list li::before { content: "•"; color: var(--link-blue); position: absolute; left: 0; font-weight: bold; font-size: 1rem; line-height: 1.5rem; }
+        .service-list strong { color: var(--dark-text); }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px 40px; /* 减小高度 */
+            max-width: 960px;
+            margin: 0 auto;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+
+        .nav-links a {
+            color: var(--nav-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active { color: var(--nav-badge-blue); font-weight: 600; }
+        .nav-links a:hover { color: var(--nav-badge-blue); }
+
+        .nav-icon {
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--nav-text);
+            margin-left: 8px;
+            transition: color 0.3s;
+        }
+        .nav-icon:hover { color: var(--nav-badge-blue); }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .container { padding: 25px 20px; }
+            header { flex-direction: column-reverse; text-align: center; gap: 20px; }
+            h1 { font-size: 2rem; }
+            .role, .university { font-size: 1rem; }
+            .pub-item { flex-direction: column; }
+            .pub-figure { width: 100%; max-width: 300px; margin-bottom: 10px; margin-top: 20px;}
+            
+            .intern-row-primary, .intern-row-secondary {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .intern-date, .intern-location {
+                font-size: 0.85rem;
+                margin-bottom: 5px;
+            }
+            .intern-row-secondary { margin-bottom: 10px; }
+        }
+
+        /* --- Visitor Globe --- */
+        .visitor-map-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0 20px 0;
+        }
+        .visitor-globe {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            max-width: 100%;
+        }
+        .visitor-globe canvas,
+        .visitor-globe img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .visitor-globe-link {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .visitor-globe { width: 220px; height: 220px; }
+        }
+
+        footer {
+            margin-top: 60px; text-align: center; font-size: 0.8rem; color: var(--light-text);
+            border-top: 1px solid var(--border-color); padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航栏 -->
+<nav class="navbar">
+    <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="publications.html">Publications</a>
+        <i class="fas fa-search nav-icon" onclick="goToSearch()"></i>
+        <i class="far fa-sun nav-icon" id="theme-toggle" onclick="toggleTheme()"></i>
+    </div>
+</nav>
+    
+<div class="container">
+
+    <!-- Header -->
+    <header>
+    <div class="profile-text">
+<h1 style="font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;">
+  Zhihao Li
+  <span style="font-weight: 400; margin: 0 14px;">|</span>
+  <span style="
+    font-family: 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  ">
+    李智皓
+  </span>
+</h1>
+        
+        <div class="university">Ph.D. Student in Computer Science</div>
+        <div class="university">
+            <a href="https://www.uwo.ca/index.html" target="_blank">Western University</a>
+        </div>
+        
+        <div class="contact-info">
+            <p><i class="fas fa-map-marker-alt"></i> London, Ontario, Canada</p>
+            <p>
+                <i class="fas fa-envelope"></i> 
+                <span>zli3446@uwo.ca</span><span style="margin: 0 1px; color: black;">|</span><span>zhihao.lics@gmail.com</span>
+            </p>
+        </div>
+
+            <!-- 社交链接 -->
+            <div class="social-links">
+                <a href="https://scholar.google.com/citations?user=0qvskoEAAAAJ&hl"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                <a href="https://github.com/zhli-cs"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+        
+        <div class="profile-img">
+            <img src="assets/avatar.png" alt="Zhihao Li">
+        </div>
+    </header>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            Hi! I’m Zhihao, a Ph.D. student in the Machine Learning group at Western University. 
+            I’m fortunate to be co-supervised by <a href="https://sites.google.com/site/borriewang">Prof. Boyu Wang</a> and <a href="https://www.csd.uwo.ca/~xling/">Prof. Charles Ling</a> (Fellow, Canadian Academy of Engineering). 
+            My research focuses on <strong>Unlearnable Examples</strong>, <strong>Data Privacy</strong>, and <strong>Trustworthy AI</strong>.
+        </p>
+        <p>
+            Before beginning my Ph.D., I earned my Master’s degree from Tianjin University in 2024, 
+            where I focused my research on Cross-Modal Retrieval and Multi-modal Learning under the guidance of <a href="https://faculty.tju.edu.cn/zhongJi/en/index.htm">Prof. Zhong Ji</a>. 
+            Prior to this, I obtained my Bachelor’s degree from Shandong University in 2021.
+        </p>
+    </section>
+
+    <!-- News -->
+    <section id="news">
+        <h2>News</h2>
+        <ul class="news-list">
+             <li>
+                <span class="news-date">Dec. 2026</span> 
+                <span>Our paper, "EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning", was accepted by <strong>Neural Networks</strong>! 🎉</span>
+            </li>
+             <li>
+                <span class="news-date">Sep. 2026</span> 
+                <span>Our four papers, "Beyond Feature Disruption: Boundary-Diverting Unlearnable Examples against Linear Probing", "Unsupervised Unlearnable Segmentation via Semantic Structure Disruption", 
+                    "From Small to Large: Cross-Scale Graph Domain Adaptation via Local-Global Structural Alignment", and "PrivateSeal: Low-Sensitivity Latent Directions for Diffusion-Resilient User-Specific Watermarking" 
+                    were accepted by <strong>NeurIPS 2026</strong>! 🎉</span>
+            </li>
+             <li>
+                <span class="news-date">Apr. 2026</span> 
+                <span>Our paper, "FUSE: Full‑spectrum Unlearnable Examples via Spectral Equalization", was accepted by <strong>ICML 2026</strong>! 🎉</span>
+            </li>
+            <li>
+                <span class="news-date">Jan. 2026</span> 
+                <span>Our two papers, "When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining" and "SAGA: Structural Aggregation Guided Alignment with Dynamic View and Neighborhood Order Selection for Multiview Graph Domain Adaptation", were accepted by <strong>ICLR 2026</strong>! 🎉</span>
+            </li>
+            <li>
+                <span class="news-date">Sep. 2025</span> 
+                <span>Our paper, "Versatile Transferable Unlearnable Example Generator", was accepted by <strong>NeurIPS 2025</strong>! 🎉</span>
+            </li>
+            <li>
+                <span class="news-date">Jan. 2025</span> 
+                <span>Our paper, "Visual Semantic Contextualization Network for Multi-Query Image Retrieval", was accepted by <strong>IEEE TMM</strong>! 🎉</span>
+            </li>
+            <li>
+                <span class="news-date">Jan. 2025</span> 
+                <span>Began Ph.D. studies at Western University.</span>
+            </li>
+            <li>
+                <span class="news-date">Feb. 2024</span> 
+                <span>Our paper, "Hierarchical Matching and Reasoning for Multi-Query Image Retrieval", was accepted by <strong>Neural Networks</strong>! 🎉</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Selected Publications -->
+    <section id="publications">
+        <h2>Selected Publications</h2>
+        <p style="font-size: 0.85rem; color: var(--dark-text); opacity: 0.9; margin-bottom: 20px; margin-top: -15px;">* Equal contribution &nbsp;&nbsp; &dagger; Corresponding author</p>
+
+        <!-- NeurIPS 2026 -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">NeurIPS</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/NeurIPS_2026_DIVERT_Poster.png" alt="NeurIPS Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">Beyond Feature Disruption: Boundary-Diverting Unlearnable Examples against Linear Probing</span>
+                <div class="pub-authors">
+                    <span class="me">Zhihao Li</span>, Jiale Cai, Gezheng Xu, Ruiyi Fang, Hao Zheng, Ruizhi Pu, Zhong Ji, Charles Ling, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://openreview.net/forum?id=d2Vfrq7iSC">Paper</a> <a href="https://github.com/zhli-cs/DIVERT">Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ICLR 2026 -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">ICLR</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/BAIT_poster.png" alt="ICLR Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</span>
+                <div class="pub-authors">
+                    <span class="me">Zhihao Li</span>, Gezheng Xu, Jiale Cai, Ruiyi Fang, Di Wu, Qicheng Lao, Charles Ling, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    International Conference on Learning Representations (ICLR), 2026 <span class="tag-conf">(Conference)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://openreview.net/forum?id=ssWi0rC3mx">Paper</a> <a href="https://github.com/zhli-cs/BAIT">Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NeurIPS 2026 -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">NeurIPS</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/PrivateSeal_poster.png" alt="NeurIPS Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">PrivateSeal: Low-Sensitivity Latent Directions for Diffusion-Resilient User-Specific Watermarking</span>
+                <div class="pub-authors">
+                    Yiheng Chen, Zhong Ji&dagger;, <span class="me">Zhihao Li&dagger;</span>, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://openreview.net/forum?id=BrU1KQABN9">Paper</a> <a href="https://github.com/yiheng-lab/PrivateSeal">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NeurIPS 2025 -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">NeurIPS</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/VTG_framework.png" alt="NeurIPS Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">Versatile Transferable Unlearnable Example Generator</span>
+                <div class="pub-authors">
+                    <span class="me">Zhihao Li*</span>, Jiale Cai*, Gezheng Xu, Hao Zheng, Qiuyue Li, Fan Zhou, Shichun Yang, Charles Ling, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    Advances in Neural Information Processing Systems (NeurIPS), 2025 <span class="tag-conf">(Conference)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://openreview.net/pdf?id=pe8Dr5jtjV">Paper</a> <a href="https://github.com/zhli-cs/VTG">Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TMM -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">IEEE TMM</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/VSCN_framework.png" alt="TMM Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">Visual Semantic Contextualization Network for Multi-Query Image Retrieval</span>
+                <div class="pub-authors">
+                    Zhong Ji*, <span class="me">Zhihao Li*</span>, Yan Zhang, Yanwei Pang, Xuelong Li
+                </div>
+                <div class="pub-venue">
+                    IEEE Transactions on Multimedia (TMM), 2025 <span class="tag-jour">(Journal)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://ieeexplore.ieee.org/abstract/document/11086420">Paper</a> <a href="https://github.com/zhli-cs/VSCN">Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neural Networks -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">Neural Networks</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/EAGLE_framework.png" alt="Eagle Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning</span>
+                <div class="pub-authors">
+                    <span class="me">Zhihao Li</span>, Yao Du, Yang Liu, Yan Zhang, Yufang Liu, Mengdi Zhang, Xunliang Cai, Charles Ling, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    Neural Networks, 2026 <span class="tag-jour">(Journal)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2408.11397">Paper</a>
+                    <a href="https://github.com/zhli-cs/EAGLE" class="btn">Code</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+   <!-- Internship -->
+<section id="internship">
+    <h2>Internship Experience</h2>
+    
+    <div class="intern-item">
+        <div class="intern-logo">
+            <img src="assets/meituan.png" alt="Meituan Logo">
+        </div>
+        
+        <div class="intern-content">
+            <div class="intern-row-primary">
+                <span class="intern-company">Meituan</span>
+                <span class="intern-date">Apr. 2024 - Aug. 2024</span>
+            </div>
+            <div class="intern-row-secondary">
+            <span class="intern-role">
+                LLM Research Intern – <img src="assets/longcat.png" alt="LongCat Logo" class="intern-role-icon"> LongCat Team
+            </span>
+                <span class="intern-location">
+                    <i class="fas fa-map-marker-alt"></i> Beijing, China
+                </span>
+            </div>
+            <div class="intern-desc">
+                <strong>Topic:</strong> Geometric Reasoning with Multi-modal Large Language Models.
+                <br>
+                <strong>Objective:</strong> Improve MLLMs' geometric reasoning abilities through enhanced visual-perceptual understanding.
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Honors and Awards -->
+    <section id="awards">
+        <h2>Honors and Awards</h2>
+        <ul class="award-list">
+            <li><span>NeurIPS Top Reviewer</span><span class="award-year">2026</span></li>
+            <li><span>ICML Gold Reviewer</span><span class="award-year">2026</span></li>
+            <li><span>NeurIPS Scholar Award</span><span class="award-year">2025</span></li>
+            <li><span>National First Prize, China Undergraduate Mathematical Contest in Modeling</span><span class="award-year">2019</span></li>
+        </ul>
+    </section>
+
+    <!-- Invited Talks -->
+    <section id="talks">
+        <h2>Invited Talks</h2>
+        <div class="talk-item">
+            <div class="talk-title">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</div>
+            <div class="talk-event">Data and Model Protection in Generative AI Workshop</div>
+            <div class="talk-row">
+                <span>Canadian Conference on AI, Robots &amp; Vision, Vancouver, Canada</span>
+                <span class="talk-date">May. 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service -->
+    <section id="service">
+        <h2>Academic Service</h2>
+        <ul class="service-list">
+            <li><strong>Founding Member &amp; Treasurer:</strong> IEEE Computational Intelligence Society (CIS) Chapter, London Section, Canada</li>
+            <li><strong>Conference Reviewer:</strong> NeurIPS 2025&ndash;2026, ICLR 2026&ndash;2027, ICML 2026&ndash;2027, CVPR 2027, AAAI 2026&ndash;2027</li>
+            <li><strong>Journal Reviewer:</strong> TPAMI, TKDE, TMM, TIFS, TCSVT, KBS, SCIS, Neural Networks, TMLR</li>
+            <li><strong>Teaching Assistant:</strong> CS2209 (Applied Logic), DS3000 (Machine Learning), CS3346 (Artificial Intelligence)</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2026 Zhihao Li. Powered by GitHub Pages.</p>
+    </footer>
+
+</div>
+
+<!-- 脚本 -->
+<script>
+    function goToSearch() {
+        window.location.href = "publications.html?focus=true";
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('theme-toggle');
+        const isDark = body.getAttribute('data-theme') === 'dark';
+        
+        if (isDark) {
+            body.removeAttribute('data-theme');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+            localStorage.setItem('theme', 'light');
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+
+    window.onload = function() {
+        const savedTheme = localStorage.getItem('theme');
+        const icon = document.getElementById('theme-toggle');
+        
+        if (savedTheme === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        } else {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+    };
+</script>
+
+</body>
+</html>

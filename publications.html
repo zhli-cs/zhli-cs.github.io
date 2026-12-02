@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications | Zhihao Li</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* ☀️ 亮色模式 */
+            --link-blue: #3b82f6; 
+            --nav-badge-blue: #1565c0; 
+            --dark-text: #1f2937;
+            --medium-text: #4b5563;
+            --light-text: #9ca3af;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --nav-text: #1f2937;
+            --badge-bg: #1565c0;
+            --tag-conf: #b91c1c;
+            --tag-jour: #6d28d9;
+            --tag-preprint: #6b7280;
+        }
+
+        /* 🌙 暗色模式 */
+        [data-theme="dark"] {
+            --link-blue: #60a5fa;
+            --nav-badge-blue: #1d4ed8; 
+            --badge-bg: #1d4ed8;
+            --dark-text: #f3f4f6;
+            --medium-text: #d1d5db;
+            --light-text: #9ca3af;
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+            --nav-text: #f3f4f6;
+            --tag-conf: #f87171;
+            --tag-jour: #a78bfa;
+            --tag-preprint: #9ca3af;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.5; /* 紧凑行高 */
+            font-size: 0.92rem; /* 减小基准字号 */
+            margin: 0;
+            background-color: var(--bg-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px; /* 减小 */
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
+        .nav-brand { 
+            font-weight: 700; 
+            font-size: 1.1rem; /* 减小 */
+            color: var(--dark-text); 
+            text-decoration: none; 
+            transition: color 0.2s;
+        }
+        .nav-brand:hover { color: var(--link-blue); }
+
+        .nav-links { display: flex; gap: 20px; align-items: center; } /* 减小间距 */
+        .nav-links a { color: var(--nav-text); font-weight: 500; text-decoration: none; position: relative; transition: color 0.3s;}
+        .nav-links a.active { color: var(--nav-badge-blue); font-weight: 600; }
+        .nav-links a:hover { color: var(--nav-badge-blue); }
+        .nav-icon { cursor: pointer; margin-left: 8px; color: var(--nav-text); transition: color 0.3s;}
+        .nav-icon:hover { color: var(--nav-badge-blue); }
+
+        /* Main Content */
+        .main-content { max-width: 960px; margin: 30px auto; padding: 0 40px; }
+        h1 { font-size: 2.2rem; margin-bottom: 20px; color: var(--dark-text); }
+
+        /* Search Box */
+        .search-box {
+            width: 100%;
+            padding: 10px 15px; /* 减小 */
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--dark-text);
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box; 
+        }
+
+        /* Year Header */
+        .year-header {
+            font-size: 1.8rem; /* 减小 */
+            color: #d1d5db;
+            font-weight: 700;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+        [data-theme="dark"] .year-header { color: #4b5563; }
+
+        /* Pub Entry */
+        .pub-entry { margin-bottom: 26px; } /* 紧凑间距 */
+        
+        /* Pub Tag */
+        .tag-conf { color: var(--tag-conf); font-weight: 600; font-style: normal; } 
+        .tag-jour { color: var(--tag-jour); font-weight: 600; font-style: normal; }
+        .tag-preprint { color: var(--tag-preprint); font-weight: 600; font-style: normal; }
+
+        
+        .pub-details { flex: 1; }
+        
+        .pub-title { 
+            font-size: 1.05rem; /* 1.1 -> 1.05 */
+            font-weight: 700; 
+            color: var(--dark-text); 
+            margin-bottom: 4px; 
+            display: block; 
+            text-decoration: none; 
+            margin-top: 0;
+        }
+        
+        .pub-authors { font-size: 0.9rem; color: var(--medium-text); margin-bottom: 6px; }
+        .me { font-weight: 600; text-decoration: none; color: var(--dark-text); }
+        .pub-venue { font-style: italic; color: var(--medium-text); margin-bottom: 8px; font-size: 0.85rem; }
+        .tag-preprint { color: var(--tag-preprint); font-weight: 600; font-style: normal; }
+
+        /* Buttons */
+        .btn-group { display: flex; gap: 16px; }
+        .btn {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--medium-text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .btn:hover {
+            color: var(--link-blue);
+            text-decoration: underline;
+        }
+        .btn::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 400;
+            content: "\f15c";
+            margin-right: 5px;
+            color: var(--link-blue);
+            display: inline-block;
+        }
+        .btn[href*="github.com"]::before {
+            font-weight: 900;
+            content: "\f121";
+        }
+
+        @media (max-width: 768px) {
+            .year-header { text-align: left; }
+        }
+        .pub-note {
+            margin-top: 10px;       /* 距离上一篇论文稍微远一点 */
+            margin-bottom: 10px;
+            font-size: 0.85rem;     /* 正常字号，或者用 0.95rem 稍微小一点 */
+            color: var(--dark-text);/* 使用深色字体，清晰可见 */
+            font-weight: 400;       /* 正常粗细 */
+            opacity: 0.9;           /* 稍微柔和一点 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Zhihao Li</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="publications.html" class="active">Publications</a>
+            <i class="fas fa-search nav-icon" onclick="focusSearch()"></i>
+            <i class="far fa-sun nav-icon" id="theme-toggle" onclick="toggleTheme()"></i>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1>Publications</h1>
+        
+        <!-- Search Box -->
+        <input type="text" id="searchInput" class="search-box" placeholder="Type to filter by title, author, or venue..." onkeyup="filterPubs()">
+
+        <p class="pub-note">
+        * Equal contribution &nbsp;&nbsp; &dagger; Corresponding author
+        </p>
+        
+        <!-- 2026 -->
+        <div class="year-block">
+            <div class="year-header">2026</div>
+
+            <!-- Neural Networks -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning</span>
+                    <div class="pub-authors">
+                        <span class="me">Zhihao Li</span>, Yao Du, Yang Liu, Yan Zhang, Yufang Liu, Mengdi Zhang, Xunliang Cai, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">Neural Networks, 2026 <span class="tag-jour">(Journal)</span></div>
+                    <div class="btn-group">
+                        <a href="https://arxiv.org/abs/2408.11397" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/EAGLE" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NeurIPS 2026 -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">Beyond Feature Disruption: Boundary-Diverting Unlearnable Examples against Linear Probing</span>
+                    <div class="pub-authors">
+                        <span class="me">Zhihao Li</span>, Jiale Cai, Gezheng Xu, Ruiyi Fang, Hao Zheng, Ruizhi Pu, Zhong Ji, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=d2Vfrq7iSC" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/DIVERT" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">PrivateSeal: Low-Sensitivity Latent Directions for Diffusion-Resilient User-Specific Watermarking</span>
+                    <div class="pub-authors">
+                        Yiheng Chen, Zhong Ji&dagger;, <span class="me">Zhihao Li&dagger;</span>, Boyu Wang 
+                    </div>
+                    <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=BrU1KQABN9" class="btn">Paper</a>
+                        <a href="https://github.com/yiheng-lab/PrivateSeal" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">Unsupervised Unlearnable Segmentation via Semantic Structure Disruption</span>
+                    <div class="pub-authors">
+                        Jiale Cai, <span class="me">Zhihao Li</span>, Gezheng Xu, Ruiyi Fang, Hao Zheng, Zhimin Mei, Song Tang, Charles Ling, Boyu Wang 
+                    </div>
+                    <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=kfTjioww6E" class="btn">Paper</a>
+                        <!-- <a href="https:xxxxx" class="btn">Code</a> -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">From Small to Large: Cross-Scale Graph Domain Adaptation via Local-Global Structural Alignment</span>
+                    <div class="pub-authors">
+                        Ruiyi Fang, Gezheng Xu, QIUHAO Zeng, Zihao Jing, Jiale Cai, <span class="me">Zhihao Li</span>, Hao Zheng, Xuanting Xie, Shuo Wang, Bingheng Li, Ruizhi Pu, Zhao Kang, Charles Ling, Boyu Wang 
+                    </div>
+                    <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=Sb0yr9VOw6" class="btn">Paper</a>
+                        <!-- <a href="https:xxxxx" class="btn">Code</a> -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ICML 2026 -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">FUSE: Full‑spectrum Unlearnable Examples via Spectral Equalization</span>
+                    <div class="pub-authors">
+                        Jiale Cai, Gezheng Xu, <span class="me">Zhihao Li</span>, Ruiyi Fang, Ruizhi Pu, Di Wu, Qicheng Lao, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">International Conference on Machine Learning (ICML), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=HQhVsrLyv9" class="btn">Paper</a>
+                        <!-- <a href="https:xxxxx" class="btn">Code</a> -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ICLR 2026 -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</span>
+                    <div class="pub-authors">
+                        <span class="me">Zhihao Li</span>, Gezheng Xu, Jiale Cai, Ruiyi Fang, Di Wu, Qicheng Lao, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">International Conference on Learning Representations (ICLR), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=ssWi0rC3mx" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/BAIT" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">SAGA: Structural Aggregation Guided Alignment with Dynamic View and Neighborhood Order Selection for Multiview Graph Domain Adaptation</span>
+                    <div class="pub-authors">
+                        Ruiyi Fang, Jingyu Zhao, Shuo Wang, Ruizhi Pu, Bingheng Li, Jiale Cai, <span class="me">Zhihao Li</span>, Zihao Jing, Jian Zhu, Song Tang, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">International Conference on Learning Representations (ICLR), 2026 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/forum?id=hC9Ny8iMLi" class="btn">Paper</a>
+                        <!-- <a href="https:xxxxx" class="btn">Code</a> -->
+                    </div>
+                </div>
+            </div>
+        
+        <!-- 2025 -->
+        <div class="year-block">
+            <div class="year-header">2025</div>
+            
+            <!-- NeurIPS 2025 -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">Versatile Transferable Unlearnable Example Generator</span>
+                    <div class="pub-authors">
+                        <span class="me">Zhihao Li*</span>, Jiale Cai*, Gezheng Xu, Hao Zheng, Qiuyue Li, Fan Zhou, Shichun Yang, Charles Ling, Boyu Wang
+                    </div>
+                    <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2025 <span class="tag-conf">(Conference)</span></div>
+                    <div class="btn-group">
+                        <a href="https://openreview.net/pdf?id=pe8Dr5jtjV" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/VTG" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TMM -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">Visual Semantic Contextualization Network for Multi-Query Image Retrieval</span>
+                    <div class="pub-authors">
+                        Zhong Ji*, <span class="me">Zhihao Li*</span>, Yan Zhang, Yanwei Pang, Xuelong Li
+                    </div>
+                    <div class="pub-venue">IEEE Transactions on Multimedia (TMM), 2025 <span class="tag-jour">(Journal)</span></div>
+                    <div class="btn-group">
+                        <a href="https://ieeexplore.ieee.org/abstract/document/11086420" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/VSCN" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2024 -->
+        <div class="year-block">
+            <div class="year-header">2024</div>
+            
+            <!-- Neural Network -->
+            <div class="pub-entry">
+                <div class="pub-details">
+                    <span class="pub-title">Hierarchical Matching and Reasoning for Multi-Query Image Retrieval</span>
+                    <div class="pub-authors">
+                        Zhong Ji, <span class="me">Zhihao Li</span>, Yan Zhang, Haoran Wang, Yanwei Pang, Xuelong Li
+                    </div>
+                    <div class="pub-venue">Neural Networks, 2024 <span class="tag-jour">(Journal)</span></div>
+                    <div class="btn-group">
+                        <a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608024001242" class="btn">Paper</a>
+                        <a href="https://github.com/zhli-cs/HMRN" class="btn">Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function filterPubs() {
+            var input = document.getElementById('searchInput');
+            var filter = input.value.toUpperCase();
+            var entries = document.getElementsByClassName('pub-entry');
+
+            for (var i = 0; i < entries.length; i++) {
+                var text = entries[i].textContent || entries[i].innerText;
+                if (text.toUpperCase().indexOf(filter) > -1) {
+                    entries[i].style.display = "";
+                } else {
+                    entries[i].style.display = "none";
+                }
+            }
+        }
+
+        function focusSearch() {
+            document.getElementById('searchInput').focus();
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-toggle');
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        window.onload = function() {
+            const savedTheme = localStorage.getItem('theme');
+            const icon = document.getElementById('theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('focus') === 'true') {
+                document.getElementById('searchInput').focus();
+            }
+        };
+    </script>
+
+</body>
+</html>
