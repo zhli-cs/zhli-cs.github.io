@@ -462,21 +462,21 @@
 
         /* --- Invited Talks --- */
         .talk-item { margin-bottom: 12px; }
-        .talk-title { font-size: 0.95rem; font-weight: 600; color: var(--dark-text); }
-        .talk-event { font-size: 0.88rem; font-style: italic; color: var(--medium-text); }
         .talk-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             gap: 20px;
-            font-size: 0.88rem;
-            color: var(--medium-text);
         }
+        .talk-title { font-size: 0.92rem; font-weight: 600; color: var(--dark-text); }
         .talk-date {
             flex-shrink: 0;
+            color: var(--medium-text);
             font-size: 0.85rem;
             font-variant-numeric: tabular-nums;
         }
+        .talk-event { font-size: 0.85rem; color: var(--medium-text); margin-top: 2px; }
+        .talk-event em { font-style: italic; }
 
         /* --- Service List --- */
         .service-list { list-style: none; padding: 0; margin: 0; }
@@ -755,29 +755,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- Neural Networks -->
-        <div class="pub-item">
-            <div class="pub-figure">
-                <div class="pub-badge">Neural Networks</div>
-                <div class="pub-img-wrapper">
-                    <img src="assets/EAGLE_framework.png" alt="Eagle Paper">
-                </div>
-            </div>
-            <div class="pub-content">
-                <span class="pub-title">EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning</span>
-                <div class="pub-authors">
-                    <span class="me">Zhihao Li</span>, Yao Du, Yang Liu, Yan Zhang, Yufang Liu, Mengdi Zhang, Xunliang Cai, Charles Ling, Boyu Wang
-                </div>
-                <div class="pub-venue">
-                    Neural Networks, 2026 <span class="tag-jour">(Journal)</span>
-                </div>
-                <div class="pub-links">
-                    <a href="https://arxiv.org/abs/2408.11397">Paper</a>
-                    <a href="https://github.com/zhli-cs/EAGLE" class="btn">Code</a>
-                </div>
-            </div>
-        </div>
         
         <!-- NeurIPS 2025 -->
         <div class="pub-item">
@@ -819,6 +796,29 @@
                 </div>
                 <div class="pub-links">
                     <a href="https://ieeexplore.ieee.org/abstract/document/11086420">Paper</a> <a href="https://github.com/zhli-cs/VSCN">Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neural Networks -->
+        <div class="pub-item">
+            <div class="pub-figure">
+                <div class="pub-badge">Neural Networks</div>
+                <div class="pub-img-wrapper">
+                    <img src="assets/EAGLE_framework.png" alt="Eagle Paper">
+                </div>
+            </div>
+            <div class="pub-content">
+                <span class="pub-title">EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning</span>
+                <div class="pub-authors">
+                    <span class="me">Zhihao Li</span>, Yao Du, Yang Liu, Yan Zhang, Yufang Liu, Mengdi Zhang, Xunliang Cai, Charles Ling, Boyu Wang
+                </div>
+                <div class="pub-venue">
+                    Neural Networks, 2026 <span class="tag-jour">(Journal)</span>
+                </div>
+                <div class="pub-links">
+                    <a href="https://arxiv.org/abs/2408.11397">Paper</a>
+                    <a href="https://github.com/zhli-cs/EAGLE" class="btn">Code</a>
                 </div>
             </div>
         </div>
@@ -871,11 +871,12 @@
     <section id="talks">
         <h2>Invited Talks</h2>
         <div class="talk-item">
-            <div class="talk-title">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</div>
-            <div class="talk-event">Data and Model Protection in Generative AI Workshop</div>
             <div class="talk-row">
-                <span>Canadian Conference on AI, Robots &amp; Vision, Vancouver, Canada</span>
-                <span class="talk-date">May. 2026</span>
+                <span class="talk-title">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</span>
+                <span class="talk-date">May 2026</span>
+            </div>
+            <div class="talk-event">
+                <em>Data and Model Protection in Generative AI Workshop</em>, Canadian Conference on AI, Robots &amp; Vision, Vancouver, Canada
             </div>
         </div>
     </section>
