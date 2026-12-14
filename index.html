@@ -238,6 +238,15 @@
             text-align: left;
         }
 
+        /* ✨ News 论文标题：斜体 + 中粗，周围文字略浅以突出标题 */
+        .news-list li > span:not(.news-date) { color: var(--medium-text); }
+        .news-paper {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+        .news-list strong { color: var(--dark-text); font-weight: 700; }
+
         .pub-item {
             display: flex;
             gap: 20px;
@@ -650,29 +659,29 @@
         <ul class="news-list">
              <li>
                 <span class="news-date">Dec. 2026</span> 
-                <span>Our paper, "EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning", was accepted by <strong>Neural Networks</strong>! 🎉</span>
+                <span>Our paper <span class="news-paper">EAGLE: Elevating Geometric Reasoning through LLM-empowered Visual Instruction Tuning</span> was accepted by <strong>Neural Networks</strong>! 🎉</span>
             </li>
              <li>
                 <span class="news-date">Sep. 2026</span> 
-                <span>Our four papers, "Beyond Feature Disruption: Boundary-Diverting Unlearnable Examples against Linear Probing", "Unsupervised Unlearnable Segmentation via Semantic Structure Disruption", 
-                    "From Small to Large: Cross-Scale Graph Domain Adaptation via Local-Global Structural Alignment", and "PrivateSeal: Low-Sensitivity Latent Directions for Diffusion-Resilient User-Specific Watermarking" 
+                <span>Our four papers <span class="news-paper">Beyond Feature Disruption: Boundary-Diverting Unlearnable Examples against Linear Probing</span>, <span class="news-paper">Unsupervised Unlearnable Segmentation via Semantic Structure Disruption</span>, 
+                    <span class="news-paper">From Small to Large: Cross-Scale Graph Domain Adaptation via Local-Global Structural Alignment</span>, and <span class="news-paper">PrivateSeal: Low-Sensitivity Latent Directions for Diffusion-Resilient User-Specific Watermarking</span> 
                     were accepted by <strong>NeurIPS 2026</strong>! 🎉</span>
             </li>
              <li>
                 <span class="news-date">Apr. 2026</span> 
-                <span>Our paper, "FUSE: Full‑spectrum Unlearnable Examples via Spectral Equalization", was accepted by <strong>ICML 2026</strong>! 🎉</span>
+                <span>Our paper <span class="news-paper">FUSE: Full‑spectrum Unlearnable Examples via Spectral Equalization</span> was accepted by <strong>ICML 2026</strong>! 🎉</span>
             </li>
             <li>
                 <span class="news-date">Jan. 2026</span> 
-                <span>Our two papers, "When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining" and "SAGA: Structural Aggregation Guided Alignment with Dynamic View and Neighborhood Order Selection for Multiview Graph Domain Adaptation", were accepted by <strong>ICLR 2026</strong>! 🎉</span>
+                <span>Our two papers <span class="news-paper">When Priors Backfire: On the Vulnerability of Unlearnable Examples to Pretraining</span> and <span class="news-paper">SAGA: Structural Aggregation Guided Alignment with Dynamic View and Neighborhood Order Selection for Multiview Graph Domain Adaptation</span> were accepted by <strong>ICLR 2026</strong>! 🎉</span>
             </li>
             <li>
                 <span class="news-date">Sep. 2025</span> 
-                <span>Our paper, "Versatile Transferable Unlearnable Example Generator", was accepted by <strong>NeurIPS 2025</strong>! 🎉</span>
+                <span>Our paper <span class="news-paper">Versatile Transferable Unlearnable Example Generator</span> was accepted by <strong>NeurIPS 2025</strong>! 🎉</span>
             </li>
             <li>
                 <span class="news-date">Jan. 2025</span> 
-                <span>Our paper, "Visual Semantic Contextualization Network for Multi-Query Image Retrieval", was accepted by <strong>IEEE TMM</strong>! 🎉</span>
+                <span>Our paper <span class="news-paper">Visual Semantic Contextualization Network for Multi-Query Image Retrieval</span> was accepted by <strong>IEEE TMM</strong>! 🎉</span>
             </li>
             <li>
                 <span class="news-date">Jan. 2025</span> 
@@ -680,7 +689,7 @@
             </li>
             <li>
                 <span class="news-date">Feb. 2024</span> 
-                <span>Our paper, "Hierarchical Matching and Reasoning for Multi-Query Image Retrieval", was accepted by <strong>Neural Networks</strong>! 🎉</span>
+                <span>Our paper <span class="news-paper">Hierarchical Matching and Reasoning for Multi-Query Image Retrieval</span> was accepted by <strong>Neural Networks</strong>! 🎉</span>
             </li>
         </ul>
     </section>
